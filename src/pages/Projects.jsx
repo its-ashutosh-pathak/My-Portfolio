@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { client, urlFor } from '../client';
+import { client, urlFor, sortByEndingDate } from '../client';
 import ProjectModal from '../components/ProjectModal';
 
 const Projects = () => {
@@ -8,7 +8,9 @@ const Projects = () => {
     const [projects, setProjects] = useState([]);
 
     useEffect(() => {
-        client.fetch(`*[_type == "project"] | order(_createdAt asc)`).then(setProjects);
+        client.fetch(`*[_type == "project"] | order(_createdAt desc)`).then((data) => {
+            setProjects(sortByEndingDate(data));
+        });
     }, []);
 
     return (

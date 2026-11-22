@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { client, urlFor } from '../client';
+import { client, urlFor, sortByEndingDate } from '../client';
 import ProjectModal from '../components/ProjectModal';
 
 const Home = () => {
@@ -11,7 +11,9 @@ const Home = () => {
 
     useEffect(() => {
         client.fetch(`*[_type == "siteSettings"][0]`).then(setSettings);
-        client.fetch(`*[_type == "project"] | order(_createdAt asc)`).then(setProjects);
+        client.fetch(`*[_type == "project"] | order(_createdAt desc)`).then((data) => {
+            setProjects(sortByEndingDate(data));
+        });
     }, []);
 
     // Typing effect — runs when settings (and taglines) are loaded

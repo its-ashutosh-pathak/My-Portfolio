@@ -38,7 +38,7 @@ const About = () => {
                     <div className="about-intro-grid" style={{ marginTop: '2.5rem' }}>
                         <div className="about-intro-text">
                             {(settings?.aboutBio || [
-                                "I'm a B.Tech CSE student specializing in AI & ML — building full-stack applications, intelligent systems, and the occasional project that refuses to cooperate until 3 AM.",
+                                "I'm a B.Tech CSE student — building full-stack applications, intelligent systems, and the occasional project that refuses to cooperate until 3 AM.",
                                 "I continuously explore new tools and development practices to improve my technical skills and refine how I approach problem-solving.",
                                 "Beyond code, I sketch to visualize ideas, read to gain perspective, and play strategy games that taught me one thing: panic is inefficient, patience wins.",
                                 "I also maintain a highly reliable partnership with black coffee — directly responsible for surviving late-night debugging sessions.",

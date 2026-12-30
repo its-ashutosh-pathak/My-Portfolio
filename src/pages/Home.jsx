@@ -128,7 +128,7 @@ const Home = () => {
                 <h2 className="section-title">Turning curiosity<br />into code</h2>
                 <div className="about-content-home">
                     <p style={{ color: 'var(--text-secondary)', marginBottom: '1.5rem', fontSize: '1.02rem', lineHeight: '1.8', maxWidth: '700px' }}>
-                        {settings?.aboutBio?.[0] || "I'm a CSE student specializing in AI & ML, passionate about software development, system design, and building things that actually work."}
+                        {settings?.aboutBio?.[0] || "I'm a CSE student passionate about software development, system design, and building things that actually work."}
                     </p>
                     <Link to="/about" className="btn btn-primary" id="heroAboutLink">
                         <span>Read More</span>

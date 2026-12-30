@@ -2,8 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { client, urlFor } from '../client';
 import AchievementModal from '../components/AchievementModal';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 const About = () => {
+    usePageMeta({
+        title: 'About | Ashutosh Pathak',
+        description: 'Learn about Ashutosh Pathak — B.Tech CSE student, Full Stack Developer, technical skills, work experience, education, and achievements.',
+        path: '/about',
+    });
     const [selectedAchievement, setSelectedAchievement] = useState(null);
     const [settings, setSettings] = useState(null);
     const [skills, setSkills] = useState([]);

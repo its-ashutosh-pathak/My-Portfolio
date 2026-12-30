@@ -1,8 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import BlogModal from '../components/BlogModal';
 import { client, urlFor } from '../client';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 const Blog = () => {
+    usePageMeta({
+        title: 'Blog | Ashutosh Pathak',
+        description: 'Technical articles, engineering notes, and project deep-dives by Ashutosh Pathak.',
+        path: '/blog',
+    });
     const [selectedPost, setSelectedPost] = useState(null);
     const [blogs, setBlogs] = useState([]);
 

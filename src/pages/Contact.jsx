@@ -1,8 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { client } from '../client';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 const Contact = () => {
+    usePageMeta({
+        title: 'Contact | Ashutosh Pathak',
+        description: 'Get in touch with Ashutosh Pathak for full-stack development, collaborations, or software engineering opportunities.',
+        path: '/contact',
+    });
     const [showToast, setShowToast] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [settings, setSettings] = useState(null);

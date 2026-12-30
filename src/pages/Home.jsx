@@ -2,8 +2,14 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { client, urlFor, sortByEndingDate } from '../client';
 import ProjectModal from '../components/ProjectModal';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 const Home = () => {
+    usePageMeta({
+        title: 'Ashutosh Pathak | Full Stack Developer & Software Engineer',
+        description: 'Portfolio of Ashutosh Pathak — Full Stack Developer and Software Engineer. Explore my projects, skills, and experience in building modern web and mobile applications.',
+        path: '/',
+    });
     const [selectedProject, setSelectedProject] = useState(null);
     const [settings, setSettings] = useState(null);
     const [projects, setProjects] = useState([]);
@@ -156,7 +162,7 @@ const Home = () => {
                         >
                             <img
                                 src={project.img ? urlFor(project.img).width(600).url() : ''}
-                                alt={project.title}
+                                alt={`${project.title}${project.field ? ` — ${project.field}` : ''} by Ashutosh Pathak`}
                                 className="edu-card-img"
                             />
                             <div className="edu-card-overlay"></div>
